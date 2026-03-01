@@ -1,0 +1,296 @@
+{
+  "id": "8a4c92fc-d21d-4496-b7f3-66631cff8c96",
+  "name": "LangGraph Basic Chat",
+  "description": "Chat with the langlang LangGraph backend. Connect a Chat Input to LangGraphConnector to Chat Output.",
+  "last_tested_version": "1.1.0",
+  "endpoint_name": null,
+  "is_component": false,
+  "data": {
+    "nodes": [
+      {
+        "id": "ChatInput-27d5",
+        "type": "genericNode",
+        "position": { "x": 80, "y": 240 },
+        "data": {
+          "id": "ChatInput-27d5",
+          "type": "ChatInput",
+          "node": {
+            "display_name": "Chat Input",
+            "description": "Get chat inputs from the Playground.",
+            "documentation": "",
+            "base_classes": ["Message"],
+            "outputs": [
+              {
+                "name": "message",
+                "display_name": "Message",
+                "method": "message_response",
+                "type": "Message"
+              }
+            ],
+            "template": {
+              "_type": "ChatInput",
+              "input_value": {
+                "display_name": "Text",
+                "name": "input_value",
+                "type": "str",
+                "value": "",
+                "required": false,
+                "show": true,
+                "multiline": true
+              },
+              "sender": {
+                "display_name": "Sender Type",
+                "name": "sender",
+                "type": "str",
+                "value": "User",
+                "options": ["Machine", "User"],
+                "show": false,
+                "advanced": true
+              },
+              "sender_name": {
+                "display_name": "Sender Name",
+                "name": "sender_name",
+                "type": "str",
+                "value": "User",
+                "show": false,
+                "advanced": true
+              },
+              "session_id": {
+                "display_name": "Session ID",
+                "name": "session_id",
+                "type": "str",
+                "value": "",
+                "show": false,
+                "advanced": true
+              },
+              "should_store_message": {
+                "display_name": "Store Messages",
+                "name": "should_store_message",
+                "type": "bool",
+                "value": true,
+                "show": false,
+                "advanced": true
+              }
+            }
+          }
+        },
+        "selected": false
+      },
+      {
+        "id": "LangGraphConnector-fb39",
+        "type": "genericNode",
+        "position": { "x": 520, "y": 180 },
+        "data": {
+          "id": "LangGraphConnector-fb39",
+          "type": "LangGraphConnector",
+          "node": {
+            "display_name": "LangGraph Connector",
+            "description": "Connects to a langlang LangGraph backend (POST /chat). Supports conversation memory via thread_id, optional tool selection, and provider override.",
+            "documentation": "",
+            "base_classes": ["Message"],
+            "outputs": [
+              {
+                "name": "message",
+                "display_name": "Response",
+                "method": "chat",
+                "type": "Message"
+              }
+            ],
+            "template": {
+              "_type": "LangGraphConnector",
+              "input_value": {
+                "display_name": "Message",
+                "name": "input_value",
+                "type": "str",
+                "value": "",
+                "required": true,
+                "show": true,
+                "input_types": ["Message", "Text"]
+              },
+              "api_url": {
+                "display_name": "API URL",
+                "name": "api_url",
+                "type": "str",
+                "value": "http://localhost:8000",
+                "required": true,
+                "show": true
+              },
+              "thread_id": {
+                "display_name": "Thread ID",
+                "name": "thread_id",
+                "type": "str",
+                "value": "",
+                "required": false,
+                "show": true,
+                "info": "Leave blank to auto-generate a new thread per session."
+              },
+              "tools": {
+                "display_name": "Tools",
+                "name": "tools",
+                "type": "str",
+                "value": "",
+                "required": false,
+                "show": true,
+                "advanced": true,
+                "info": "Comma-separated tool names (e.g. add,web_search). Blank = all tools."
+              },
+              "provider_override": {
+                "display_name": "Provider Override",
+                "name": "provider_override",
+                "type": "str",
+                "value": "",
+                "required": false,
+                "show": true,
+                "advanced": true,
+                "info": "Override backend LLM provider: ollama / groq / anthropic / openai."
+              }
+            }
+          }
+        },
+        "selected": false
+      },
+      {
+        "id": "ChatOutput-b755",
+        "type": "genericNode",
+        "position": { "x": 960, "y": 240 },
+        "data": {
+          "id": "ChatOutput-b755",
+          "type": "ChatOutput",
+          "node": {
+            "display_name": "Chat Output",
+            "description": "Display a chat message in the Playground.",
+            "documentation": "",
+            "base_classes": ["Message"],
+            "outputs": [
+              {
+                "name": "message",
+                "display_name": "Message",
+                "method": "message_response",
+                "type": "Message"
+              }
+            ],
+            "template": {
+              "_type": "ChatOutput",
+              "input_value": {
+                "display_name": "Text",
+                "name": "input_value",
+                "type": "str",
+                "value": "",
+                "required": false,
+                "show": true,
+                "input_types": ["Message"]
+              },
+              "sender": {
+                "display_name": "Sender Type",
+                "name": "sender",
+                "type": "str",
+                "value": "Machine",
+                "options": ["Machine", "User"],
+                "show": false,
+                "advanced": true
+              },
+              "sender_name": {
+                "display_name": "Sender Name",
+                "name": "sender_name",
+                "type": "str",
+                "value": "AI",
+                "show": false,
+                "advanced": true
+              },
+              "session_id": {
+                "display_name": "Session ID",
+                "name": "session_id",
+                "type": "str",
+                "value": "",
+                "show": false,
+                "advanced": true
+              },
+              "should_store_message": {
+                "display_name": "Store Messages",
+                "name": "should_store_message",
+                "type": "bool",
+                "value": true,
+                "show": false,
+                "advanced": true
+              }
+            }
+          }
+        },
+        "selected": false
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-ChatInput-27d5-message-LangGraphConnector-fb39-input_value",
+        "source": "ChatInput-27d5",
+        "target": "LangGraphConnector-fb39",
+        "sourceHandle": {
+          "dataType": "ChatInput",
+          "id": "ChatInput-27d5",
+          "name": "message",
+          "output_types": ["Message"]
+        },
+        "targetHandle": {
+          "fieldName": "input_value",
+          "id": "LangGraphConnector-fb39",
+          "inputTypes": ["Message", "Text"],
+          "type": "str"
+        },
+        "data": {
+          "sourceHandle": {
+            "dataType": "ChatInput",
+            "id": "ChatInput-27d5",
+            "name": "message",
+            "output_types": ["Message"]
+          },
+          "targetHandle": {
+            "fieldName": "input_value",
+            "id": "LangGraphConnector-fb39",
+            "inputTypes": ["Message", "Text"],
+            "type": "str"
+          }
+        },
+        "selected": false,
+        "animated": false
+      },
+      {
+        "id": "edge-LangGraphConnector-fb39-message-ChatOutput-b755-input_value",
+        "source": "LangGraphConnector-fb39",
+        "target": "ChatOutput-b755",
+        "sourceHandle": {
+          "dataType": "LangGraphConnector",
+          "id": "LangGraphConnector-fb39",
+          "name": "message",
+          "output_types": ["Message"]
+        },
+        "targetHandle": {
+          "fieldName": "input_value",
+          "id": "ChatOutput-b755",
+          "inputTypes": ["Message"],
+          "type": "str"
+        },
+        "data": {
+          "sourceHandle": {
+            "dataType": "LangGraphConnector",
+            "id": "LangGraphConnector-fb39",
+            "name": "message",
+            "output_types": ["Message"]
+          },
+          "targetHandle": {
+            "fieldName": "input_value",
+            "id": "ChatOutput-b755",
+            "inputTypes": ["Message"],
+            "type": "str"
+          }
+        },
+        "selected": false,
+        "animated": false
+      }
+    ],
+    "viewport": {
+      "zoom": 0.9,
+      "x": 40,
+      "y": 80
+    }
+  }
+}
